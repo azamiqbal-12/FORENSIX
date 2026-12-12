@@ -1,0 +1,626 @@
+
+<!DOCTYPE html>
+<!--
+    FORENSIX - Digital Forensics & Evidence Investigation Platform
+    Academic project | Department of IT, KFUEIT, Rahim Yar Khan
+    Supervisor: Mr Huzaifa Maqbool
+    Group: Azam Iqbal, Adeel Iqbal, M. Muneeb, M. Ahmad Ayub
+    -- Azam Iqbal
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FORENSIX - Digital Forensics and Evidence Investigation Platform">
+    <title>FORENSIX | Digital Forensics Platform</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/metadata.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-shell">
+
+        <!-- OFF-CANVAS NAVIGATION: opens over the page without moving content -->
+        <aside class="sidebar" id="sidebar" aria-label="Main navigation" aria-hidden="true">
+
+            <div class="drawer-heading">
+                <div class="brand">
+                    <div class="brand-mark">F</div>
+                    <div class="brand-text">
+                        <h2>FORENSIX</h2>
+                        <span>FORENSIC LAB SYSTEM</span>
+                    </div>
+                </div>
+                <button class="drawer-close" id="menuClose" type="button" aria-label="Close menu">×</button>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="section-label">WORKSPACE</span>
+                <nav class="navigation">
+                    <a href="#" class="nav-link active" data-page="dashboard" aria-current="page">
+                        <span class="nav-icon">▦</span><span>Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="evidence">
+                        <span class="nav-icon">▤</span><span>Evidence Files</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="analysis">
+                        <span class="nav-icon">⌕</span><span>File Analysis</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="integrity">
+                        <span class="nav-icon">◈</span><span>Integrity Check</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="reports">
+                        <span class="nav-icon">▧</span><span>Investigation Reports</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-section tools-section">
+                <span class="section-label">TOOLS</span>
+                <nav class="navigation">
+                    <a href="#" class="nav-link" data-page="hashing">
+                        <span class="nav-icon">#</span><span>Hash Generator</span>
+                    </a>
+                    <a href="#" class="nav-link" data-page="metadata">
+                        <span class="nav-icon">ⓘ</span><span>Metadata Viewer</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <div><strong>System Ready</strong><small>Local environment</small></div>
+                </div>
+                <div class="sidebar-footer">
+                    <span>FORENSIX v1.0.0</span>
+                    <span>Academic Project</span>
+                </div>
+            </div>
+        </aside>
+
+        <button class="menu-backdrop" id="menuBackdrop" type="button"
+                aria-label="Close navigation menu" tabindex="-1"></button>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="main-content">
+
+            <!-- FIXED TOP NAVIGATION -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle" type="button"
+                            aria-label="Open navigation menu" aria-controls="sidebar"
+                            aria-expanded="false">
+                        <span></span><span></span><span></span>
+                    </button>
+
+                    <a class="topbar-brand" href="#" data-page="dashboard" aria-label="FORENSIX home">
+                        <span class="topbar-brand-mark">F</span>
+                        <span class="topbar-brand-name">FORENSIX</span>
+                        <span class="topbar-brand-divider"></span>
+                        <span class="topbar-brand-caption">DIGITAL FORENSICS</span>
+                    </a>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="breadcrumb">
+                        <span>WORKSPACE</span>
+                        <span class="breadcrumb-separator">/</span>
+                        <strong id="breadcrumbCurrent">Dashboard</strong>
+                    </div>
+                    <div class="topbar-divider"></div>
+                    <div class="date-display" id="currentDate"></div>
+                    <div class="user-profile">
+                        <div class="user-avatar">FA</div>
+                        <div class="user-info">
+                            <strong>Forensic Analyst</strong>
+                            <small>Local session</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <div class="page-container">
+
+                <!-- DASHBOARD PAGE -->
+                <section class="page-section active" id="dashboardPage">
+
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow">OVERVIEW</div>
+                            <h1>Investigation Dashboard</h1>
+                            <p>Monitor evidence, analyze digital files and manage investigations.</p>
+                        </div>
+
+                        <button class="primary-btn" id="newInvestigationBtn">
+                            <span>＋</span> New Investigation
+                        </button>
+                    </div>
+
+                    <!-- STATISTICS -->
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Total Evidence</span>
+                                <span class="stat-icon blue">▤</span>
+                            </div>
+                            <h2 id="totalEvidence">0</h2>
+                            <div class="stat-description">Registered evidence files</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Files Analyzed</span>
+                                <span class="stat-icon purple">⌕</span>
+                            </div>
+                            <h2 id="filesAnalyzed">0</h2>
+                            <div class="stat-description">Completed file examinations</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Integrity Verified</span>
+                                <span class="stat-icon green">◈</span>
+                            </div>
+                            <h2 id="integrityVerified">0</h2>
+                            <div class="stat-description">Successful hash comparisons</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-top">
+                                <span>Reports Generated</span>
+                                <span class="stat-icon orange">▧</span>
+                            </div>
+                            <h2 id="reportsGenerated">0</h2>
+                            <div class="stat-description">Investigation reports</div>
+                        </div>
+
+                    </div>
+
+                    <!-- QUICK ACTIONS -->
+                    <div class="content-grid">
+
+                        <div class="panel quick-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Quick Actions</h3>
+                                    <p>Start a forensic operation</p>
+                                </div>
+                            </div>
+
+                            <div class="quick-actions">
+
+                                <button class="quick-action" data-action="upload">
+                                    <span class="action-icon blue">↑</span>
+                                    <span>
+                                        <strong>Register Evidence</strong>
+                                        <small>Upload a digital evidence file</small>
+                                    </span>
+                                    <span class="action-arrow">›</span>
+                                </button>
+
+                                <button class="quick-action" data-action="analysis">
+                                    <span class="action-icon purple">⌕</span>
+                                    <span>
+                                        <strong>Analyze File</strong>
+                                        <small>Inspect file type and properties</small>
+                                    </span>
+                                    <span class="action-arrow">›</span>
+                                </button>
+
+                                <button class="quick-action" data-action="hashing">
+                                    <span class="action-icon green">#</span>
+                                    <span>
+                                        <strong>Generate SHA-256</strong>
+                                        <small>Create a file fingerprint</small>
+                                    </span>
+                                    <span class="action-arrow">›</span>
+                                </button>
+
+                                <button class="quick-action" data-action="reports">
+                                    <span class="action-icon orange">▧</span>
+                                    <span>
+                                        <strong>Generate Report</strong>
+                                        <small>Prepare an investigation report</small>
+                                    </span>
+                                    <span class="action-arrow">›</span>
+                                </button>
+
+                            </div>
+                        </div>
+
+                        <!-- WORKFLOW -->
+                        <div class="panel workflow-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Forensic Workflow</h3>
+                                    <p>Evidence examination process</p>
+                                </div>
+                                <span class="small-tag">PROCESS</span>
+                            </div>
+
+                            <div class="workflow-list">
+
+                                <div class="workflow-item">
+                                    <div class="workflow-number">01</div>
+                                    <div>
+                                        <strong>Evidence Acquisition</strong>
+                                        <small>Register and identify digital files</small>
+                                    </div>
+                                </div>
+
+                                <div class="workflow-line"></div>
+
+                                <div class="workflow-item">
+                                    <div class="workflow-number">02</div>
+                                    <div>
+                                        <strong>File Examination</strong>
+                                        <small>Inspect file signatures and metadata</small>
+                                    </div>
+                                </div>
+
+                                <div class="workflow-line"></div>
+
+                                <div class="workflow-item">
+                                    <div class="workflow-number">03</div>
+                                    <div>
+                                        <strong>Integrity Verification</strong>
+                                        <small>Compare cryptographic fingerprints</small>
+                                    </div>
+                                </div>
+
+                                <div class="workflow-line"></div>
+
+                                <div class="workflow-item">
+                                    <div class="workflow-number">04</div>
+                                    <div>
+                                        <strong>Report Generation</strong>
+                                        <small>Document examination findings</small>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- RECENT EVIDENCE -->
+                    <div class="panel evidence-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Recent Evidence</h3>
+                                <p>Latest registered digital evidence</p>
+                            </div>
+
+                            <button class="text-btn" data-action="evidence">
+                                View All <span>→</span>
+                            </button>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Evidence ID</th>
+                                        <th>File Name</th>
+                                        <th>File Type</th>
+                                        <th>File Size</th>
+                                        <th>Date Added</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="recentEvidenceBody">
+                                    <tr class="empty-row">
+                                        <td colspan="6">
+                                            <div class="empty-state">
+                                                <span class="empty-icon">▤</span>
+                                                <strong>No evidence registered yet</strong>
+                                                <small>Register your first file to begin an investigation.</small>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+                        </div>
+
+                    </div>
+
+                    <!-- BOTTOM INFO -->
+                    <div class="bottom-grid">
+
+                        <div class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>Recent Activity</h3>
+                                    <p>System operation history</p>
+                                </div>
+                            </div>
+
+                            <div id="activityList" class="activity-list">
+                                <div class="empty-activity">
+                                    No activity recorded yet.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel system-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <h3>System Information</h3>
+                                    <p>FORENSIX environment</p>
+                                </div>
+                            </div>
+
+                            <div class="system-info-list">
+                                <div>
+                                    <span>Platform</span>
+                                    <strong>Web Application</strong>
+                                </div>
+
+                                <div>
+                                    <span>Hash Algorithm</span>
+                                    <strong>SHA-256</strong>
+                                </div>
+
+                                <div>
+                                    <span>Storage</span>
+                                    <strong>Browser Local Storage</strong>
+                                </div>
+
+                                <div>
+                                    <span>Environment</span>
+                                    <strong>Client-side</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- EVIDENCE PAGE -->
+                <section class="page-section" id="evidencePage">
+
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow">EVIDENCE MANAGEMENT</div>
+                            <h1>Evidence Files</h1>
+                            <p>Register, organize and review digital evidence.</p>
+                        </div>
+
+                        <button class="primary-btn" id="uploadEvidenceBtn">
+                            ＋ Register Evidence
+                        </button>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Registered Evidence</h3>
+                                <p>Evidence records stored in this browser</p>
+                            </div>
+                        </div>
+
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Evidence ID</th>
+                                        <th>File Name</th>
+                                        <th>Type</th>
+                                        <th>Size</th>
+                                        <th>Date Added</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="evidenceTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- FILE ANALYSIS PAGE -->
+                <section class="page-section" id="analysisPage">
+
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow">FORENSIC EXAMINATION</div>
+                            <h1>File Analysis</h1>
+                            <p>Identify actual file types and inspect digital file properties.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel tool-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>File Examination Tool</h3>
+                                <p>Select a file to begin analysis.</p>
+                            </div>
+                            <span class="small-tag">FILE ANALYZER</span>
+                        </div>
+
+                        <div class="upload-area" id="analysisDropZone">
+                            <div class="upload-symbol">↑</div>
+                            <h3>Choose a file for examination</h3>
+                            <p>Select a file from your device to inspect its properties and signature.</p>
+                            <button class="secondary-btn" id="analysisBrowseBtn">Browse Files</button>
+                            <input type="file" id="analysisFileInput" hidden>
+                            <small>Analysis is performed locally in your browser.</small>
+                        </div>
+
+                        <div id="analysisResults" class="results-container"></div>
+                    </div>
+
+                </section>
+
+                <!-- INTEGRITY PAGE -->
+                <section class="page-section" id="integrityPage">
+
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow">EVIDENCE VALIDATION</div>
+                            <h1>Integrity Verification</h1>
+                            <p>Compare SHA-256 fingerprints to check whether file content has changed.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel tool-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>File Integrity Checker</h3>
+                                <p>Generate a fingerprint and compare it with a reference hash.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="integrityFileInput">Select Evidence File</label>
+                            <input type="file" id="integrityFileInput" class="file-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="referenceHash">Reference SHA-256 Hash</label>
+                            <input type="text" id="referenceHash" placeholder="Paste the original SHA-256 hash">
+                        </div>
+
+                        <button class="primary-btn" id="verifyIntegrityBtn">
+                            Verify Integrity
+                        </button>
+
+                        <div id="integrityResults" class="results-container"></div>
+                    </div>
+
+                </section>
+
+                <!-- REPORTS PAGE -->
+                <section class="page-section" id="reportsPage">
+
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow">DOCUMENTATION</div>
+                            <h1>Investigation Reports</h1>
+                            <p>Create and download reports based on registered evidence.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel tool-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Generate Investigation Report</h3>
+                                <p>Prepare a report containing evidence records and examination details.</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="investigationTitle">Investigation Title</label>
+                            <input type="text" id="investigationTitle" placeholder="Enter investigation title">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="caseDescription">Case Description</label>
+                            <textarea id="caseDescription" rows="4" placeholder="Describe the purpose of this investigation..."></textarea>
+                        </div>
+
+                        <button class="primary-btn" id="generateReportBtn">
+                            Generate Report
+                        </button>
+
+                        <div id="reportResults" class="results-container"></div>
+                    </div>
+
+                </section>
+
+                <!-- HASHING PAGE -->
+                <section class="page-section" id="hashingPage">
+
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow">CRYPTOGRAPHIC ANALYSIS</div>
+                            <h1>SHA-256 Hash Generator</h1>
+                            <p>Generate a unique cryptographic fingerprint for a digital file.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel tool-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Generate File Hash</h3>
+                                <p>Calculate SHA-256 using the browser's Web Crypto API.</p>
+                            </div>
+                            <span class="small-tag">SHA-256</span>
+                        </div>
+
+                        <div class="upload-area compact-upload">
+                            <div class="upload-symbol">#</div>
+                            <h3>Select a file</h3>
+                            <p>Choose any file to calculate its SHA-256 fingerprint.</p>
+                            <button class="secondary-btn" id="hashBrowseBtn">Browse Files</button>
+                            <input type="file" id="hashFileInput" hidden>
+                        </div>
+
+                        <div id="hashResults" class="results-container"></div>
+                    </div>
+
+                </section>
+
+                <!-- METADATA PAGE -->
+                <section class="page-section" id="metadataPage">
+
+                    <div class="page-heading">
+                        <div>
+                            <div class="eyebrow">FILE INFORMATION</div>
+                            <h1>Metadata Viewer</h1>
+                            <p>Inspect embedded metadata, timestamps and structural details of a file.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel tool-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Metadata Extraction</h3>
+                                <p>Read embedded EXIF, GPS, XMP, IPTC and file-structure details directly from the file.</p>
+                            </div>
+                        </div>
+
+                        <div class="upload-area" id="metadataDropZone">
+                            <div class="upload-symbol">ⓘ</div>
+                            <h3>Select an image to inspect</h3>
+                            <p>Reads camera data, GPS position, edit history, timestamps, hashes and structure. JPEG, PNG, GIF, WebP, BMP, TIFF and HEIC are supported; other files show general properties.</p>
+                            <button class="secondary-btn" id="metadataBrowseBtn">Browse Files</button>
+                            <input type="file" id="metadataFileInput" hidden>
+                            <small>Nothing is uploaded. The file is read locally in your browser.</small>
+                        </div>
+
+                        <div id="metadataResults" class="results-container"></div>
+                    </div>
+
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="main-footer">
+                    <span>FORENSIX Digital Forensics Platform</span>
+                    <span>Academic Project · Version 1.0.0</span>
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- GLOBAL FILE INPUT -->
+    <input type="file" id="globalFileInput" hidden>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast-container" id="toastContainer"></div>
+
+</body>
+</html>
